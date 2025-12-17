@@ -3,9 +3,8 @@ import AddToCartButton from "@/components/AddToCartButton";
 
 async function getProduct(id: string) {
     try {
-        const res = await fetch(`http://localhost:3000/products/${id}`, {
-            cache: "no-store",
-        });
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+        const res = await fetch(`${apiUrl}/products/${id}`, { cache: 'no-store' });
         if (!res.ok) return null;
         return res.json();
     } catch (error) {

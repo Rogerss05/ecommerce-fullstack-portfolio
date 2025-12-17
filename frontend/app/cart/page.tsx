@@ -61,7 +61,8 @@ export default function CartPage() {
                         <button
                             onClick={async () => {
                                 // 1. Llamamos a nuestro backend
-                                const res = await fetch('http://localhost:3000/payments/create-checkout-session', {
+                                const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+                                const res = await fetch(`${apiUrl}/payments/create-checkout-session`, {
                                     method: 'POST',
                                     headers: {
                                         'Content-Type': 'application/json',

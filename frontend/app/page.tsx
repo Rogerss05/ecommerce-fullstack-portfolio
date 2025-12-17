@@ -11,9 +11,8 @@ interface Product {
 // Esta función pide los datos al Backend
 async function getProducts() {
 
-  const res = await fetch('http://localhost:3000/products', {
-    cache: 'no-store' // Esto hace que siempre traiga datos frescos, no guarde caché
-  });
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const res = await fetch(`${apiUrl}/products`, { cache: 'no-store' });
 
   if (!res.ok) {
     throw new Error('Fallo al traer los productos');
